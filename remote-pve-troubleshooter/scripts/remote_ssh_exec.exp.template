@@ -1,0 +1,21 @@
+#!/usr/bin/expect -f
+set timeout 30
+set host "[目标_IP]"
+set user "root"
+set password "[密码]"
+
+spawn ssh -o StrictHostKeyChecking=no $user@$host
+expect {
+    "password:" {
+        send "$password\r"
+        exp_continue
+    }
+    "root@*" {
+        # 待办：在此处添加您要执行的命令
+        send "df -h\r"
+        expect "root@*"
+        
+        send "exit\r"
+    }
+}
+expect eof
